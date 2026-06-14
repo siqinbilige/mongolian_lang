@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠮᠥᠩᠭᠤᠯ ᠵᠥᠪ ᠦᠰᠦᠭ</title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/mongolwordcorrection/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+		<input type="hidden" id="delete" name="delete" th:value="0" />
+
+		<div>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ</div>
+		<table>
+	        <tr>
+	            <th rowspan="2"> 
+	            	ᠪᠤᠷᠤᠭᠤ ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+					<input type="text" name="invalidWord" th:value="${detail.invalidWord}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<div id="invalidWordSpelling" th:text="${detail.invalidWordSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th rowspan="2"> 
+	            	ᠵᠥᠪ ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+					<input type="text" name="validWord" th:value="${detail.validWord}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<span id="validWordSpelling" th:text="${detail.validWordSpelling}"></span>
+					<span th:if="${isValidWord}">◯</span>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/mongolwordcorrection/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>	            	
+	            </th>
+	            <td>
+					<a href="javascript:ajaxPost();">ᠡᠷᠢᠬᠦ</a>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+					<a href="javascript:$('#delete').val(1);$('form').submit();">ᠭᠡᠭᠡᠬᠦ</a>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            </td>
+	            <td>
+					<div id="wordList" style="background-color: #EEEEEE;"></div>
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=invalidWord]').keyup(function() {
+				$("#invalidWordSpelling").text(convertMongolToSpelling($('input[name=invalidWord]').val()));
+			});
+			$('input[name=validWord]').keyup(function() {
+				$("#validWordSpelling").text(convertMongolToSpelling($('input[name=validWord]').val()));
+			});
+		});
+
+		function ajaxPost() {
+			$.ajax({
+				url : $('meta[name=context-path]').attr("content") + "editor/mongolwordread",
+				cache: false,
+				type : "POST",
+				data : {
+					"keyword" : $('input[name=validWord]').val()
+				}
+			}).done(function(data, textStatus, jqXHR) {
+				var html = "";
+				$.each(data, function( index, value ) {
+					html += value+"<br>";
+				});
+				$("#wordList").html(html);
+			}).fail(function(jqXHR, textStatus, errorThrown) {
+				alert(jqXHR.status);
+			}).always(function() {
+			});
+		}
+		</script>
+
+	</div>
+</body>
+</html>

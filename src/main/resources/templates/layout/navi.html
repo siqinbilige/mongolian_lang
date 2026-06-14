@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<body>
+	<div layout:fragment="navbar">
+	<hr>
+	<table>
+		<tr>
+			<td>
+				<a th:href="@{/menu}">
+					ᠭᠠᠷᠴᠠᠭ
+				</a>
+			</td>
+			<td>
+			<a th:href="@{/login?logout=true}">
+				ᠪᠤᠴᠠᠬᠤ
+			</a>
+			</td>
+		</tr>
+	</table>
+	<hr>
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠮᠣᠩᠭᠤᠯ ᠪᠤᠷᠤᠭᠤ ᠵᠥᠪ ᠦᠰᠦᠭ</title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠮᠣᠩᠭᠤᠯ ᠪᠤᠷᠤᠭᠤ ᠵᠥᠪ ᠦᠰᠦᠭ </div>
+		<form th:action="@{/editor/mongolwordoldnew/list}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}" />
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+		
+		<table>
+			<tr>
+				<th>
+					ᠮᠣᠩᠭᠤᠯ ᠪᠤᠷᠤᠭᠤ ᠦᠰᠦᠭ(
+					<a th:href="@{/editor/mongolwordoldnew/detail(id=0,keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					)
+				</th>
+				<th>
+					ᠮᠣᠩᠭᠤᠯ ᠵᠥᠪ ᠦᠰᠦᠭ
+				</th>
+			</tr>
+			<tr th:each="oneMongolWord : ${list}">
+				<td>
+					<a th:href="@{/editor/mongolwordoldnew/detail(id=${oneMongolWord.id},keyword=${keyword})}">
+						<span th:text="${oneMongolWord.wordOld}"></span>
+					</a>
+				</td>
+				<td th:text="${oneMongolWord.wordNew}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

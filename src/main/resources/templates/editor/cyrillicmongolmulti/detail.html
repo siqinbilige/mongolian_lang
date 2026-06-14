@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠣᠯᠠᠨ ᠤᠳᠭᠠᠲᠤ ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/cyrillicmongolmulti/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+
+		<div>ᠣᠯᠠᠨ ᠤᠳᠭᠠᠲᠤ ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </div>
+		<table>
+	        <tr>
+	            <th>ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </th>
+	            <td>
+					<input type="text" name="cyrillic" th:value="${detail.cyrillic}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/cyrillicmongolmulti/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+	</div>
+</body>
+</html>

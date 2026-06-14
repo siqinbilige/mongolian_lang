@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠮᠥᠩᠭᠤᠯ ᠵᠥᠪ ᠦᠰᠦᠭ (2) </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/mongolwordother/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+		<input type="hidden" id="delete" name="delete" th:value="0" />
+
+		<div>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ (2) </div>
+		<table>
+	        <tr>
+	            <th> 
+	            	ᠣᠣᠯ ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+		            <span th:text="${detail.wordOther}" style="font-family: 'MenkSoft2012', Serif;font-size : 32px;"></span>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th rowspan="2"> 
+	            	ᠪᠤᠷᠤᠭᠤ ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+					<span th:text="${detail.wordAuto}"></span>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<span th:text="${detail.wordAutoSpelling}"></span>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th rowspan="2"> 
+	            	ᠵᠥᠪ ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+					<input type="text" name="word" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<span id="wordSpelling"></span>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/mongolwordother/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>	            	
+	            </th>
+	            <td>
+					<a href="javascript:ajaxPost();">ᠡᠷᠢᠬᠦ</a>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+					<a href="javascript:$('#delete').val(1);$('form').submit();">ᠭᠡᠭᠡᠬᠦ</a>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            </td>
+	            <td>
+					<div id="wordList" style="background-color: #EEEEEE;"></div>
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=word]').keyup(function() {
+				$("#wordSpelling").text(convertMongolToSpelling($('input[name=word]').val()));
+			});
+			$('input:visible').eq(0).focus();
+		});
+
+		function ajaxPost() {
+			$.ajax({
+				url : $('meta[name=context-path]').attr("content") + "editor/mongolwordread",
+				cache: false,
+				type : "POST",
+				data : {
+					keyword : $('input[name=word]').val()
+				}
+			}).done(function(data, textStatus, jqXHR) {
+				var html = "";
+				$.each(data, function( index, value ) {
+					html += value+"<br>";
+				});
+				$("#wordList").html(html);
+			}).fail(function(jqXHR, textStatus, errorThrown) {
+				alert(jqXHR.status);
+			}).always(function() {
+			});
+		}
+		</script>
+
+	</div>
+</body>
+</html>

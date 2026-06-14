@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/mongolwordoldnew/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+		<input type="hidden" id="delete" name="delete" th:value="0" />
+
+		<div>ᠮᠣᠩᠭᠤᠯ ᠪᠤᠷᠤᠭᠤ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ</div>
+		<table>
+	        <tr>
+	            <th>ᠪᠤᠷᠤᠭᠤ ᠦᠰᠦᠭ</th>
+	            <td>
+					<input type="text" name="wordOld" th:value="${detail.wordOld}" />
+					<div id="wordOldSpelling" th:text="${detail.wordOldSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠵᠥᠪ ᠦᠰᠦᠭ</th>
+	            <td>
+					<input type="text" name="wordNew" th:value="${detail.wordNew}" />
+					<div id="wordNewSpelling" th:text="${detail.wordNewSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/mongolwordoldnew/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+					<a href="javascript:$('#delete').val(1);$('form').submit();">ᠭᠡᠭᠡᠬᠦ</a>
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=wordOld]').keyup(function() {
+				$("#wordOldSpelling").text(convertMongolToSpelling($('input[name=wordOld]').val()));
+			});
+			$('input[name=wordNew]').keyup(function() {
+				$("#wordNewSpelling").text(convertMongolToSpelling($('input[name=wordNew]').val()));
+			});
+		});
+		</script>
+
+	</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ (2) </title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ  (2) </div>
+		<form th:action="@{/editor/mongolwordother/list}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}" class="keyword"/>
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+		<table>
+			<tr>
+				<th>
+					 ᠣᠣᠯ ᠦᠰᠦᠭ
+				</th>
+				<th>
+					ᠵᠥᠪ ᠦᠰᠦᠭ
+				</th>
+			</tr>
+			<tr th:each="entity : ${list}">
+				<td>
+					<a th:href="@{/editor/mongolwordother/detail(id=${entity.id},keyword=${keyword})}">
+						<span th:text="${entity.wordOther}" style="font-family: 'MenkSoft2012', Serif;font-size : 32px;"></span>
+					</a>
+				</td>
+				<td th:text="${entity.wordAuto}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

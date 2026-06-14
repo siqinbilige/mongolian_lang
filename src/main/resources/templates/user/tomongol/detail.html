@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/tomongol/layout}">
+<head>
+<title>ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+<div layout:fragment="content">
+	<form id="myForm"  method="post" enctype="multipart/form-data" th:action="@{/user/tomongol/}" th:object="${form}">
+		<input type="hidden" id="flag" name="flag">
+		<textarea id="srcText" name="srcText" style="display:none;white-space: pre-wrap;"></textarea>
+		<table style="margin-left: auto;margin-right: auto;">
+			<tr>
+				<td class="noBorder" align="center">
+					<div class="input-group">
+						<span th:each="item : ${convertTypeMap}">
+							&nbsp;
+							<input type="radio" name="convertType" th:value="${item.key}" th:id="${item.key}" th:checked="${item.key == convertType}"/>
+							<label th:for="${item.key}" th:text="${item.value}" ></label>
+						</span>&nbsp;&nbsp;
+						<button type="button" id="textButton" class="btn btn-secondary">文字校对</button>
+					</div>
+				</td>
+				<td class="noBorder">
+					<div class="input-group">
+						<div class="custom-file">
+						  <input type="file" class="custom-file-input" name="fileName" id="fileName" accept=".txt,.csv,.mbd">
+						  <label class="custom-file-label" for="customFile" data-browse="选择"></label>
+						</div>
+						<div class="input-group-append">
+							<button type="button" id="fileButton" class="btn btn-secondary">文本文件校对</button>
+						</div>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="noBorder">
+					<div id="srcTextDiv" contentEditable=true style="width:500px;height:500px;white-space: pre-wrap;" class="form-control mongolDiv" th:utext="${srcText}"></div>
+				</td>
+				<td class="noBorder">
+					<div id="desTextDiv" style="width:500px;height:500px;white-space: pre-wrap;" class="form-control mongolDiv" th:utext="${desText}"></div>
+				</td>
+			</tr>
+		</table>
+	</form>
+
+	<script>
+	$(document).ready(function() {
+	    $('#myForm input').on('change', function() {
+			var convertType = $('input[name=convertType]:checked', '#myForm').val(); 
+			if( convertType === "2" ) {
+				$('#srcTextDiv').css("font-family", "'Mongolian Test'");
+			} else if( convertType === "3" ) {
+				$('#srcTextDiv').css("font-family", "'Menksoft_web Font'");
+			} else if( convertType === "4" ) {
+				$('#srcTextDiv').css("font-family", "'symn2008'");
+			} else if( convertType === "5" ) {
+				$('#srcTextDiv').css("font-family", "'hasMWhwt'");
+			}
+		});
+
+	    $('.custom-file-input').on('change',function(){
+	    	  $(this).next('.custom-file-label').html($(this)[0].files[0].name);
+	   	})
+
+	   	$('#textButton').on('click', function() {
+	   		$('#flag').val( "text" );
+	    	$('#srcText').val( html2Text($('#srcTextDiv').html()) );
+	    	$('#myForm').submit();
+	   	});
+
+	   	$('#fileButton').on('click', function() {
+	   		$('#flag').val( "file" );
+	    	$('#myForm').submit();
+	   	});
+
+		var convertType = $('input[name=convertType]:checked', '#myForm').val(); 
+		if( convertType === "2" ) {
+			$('#srcTextDiv').css("font-family", "'Mongolian Test'");
+		} else if( convertType === "3" ) {
+			$('#srcTextDiv').css("font-family", "'Menksoft_web Font'");
+		} else if( convertType === "4" ) {
+			$('#srcTextDiv').css("font-family", "'symn2008'");
+		} else if( convertType === "5" ) {
+			$('#srcTextDiv').css("font-family", "'hasMWhwt'");
+		}
+
+	});
+
+	</script>
+</div>
+
+</body>
+</html>

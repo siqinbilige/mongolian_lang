@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠺᠢᠷᠢᠯ ᠣᠨᠴᠤᠭᠤᠢ ᠦᠰᠦᠭ᠎ᠦᠨ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/cyrillicmongolspecial/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+
+		<div>ᠺᠢᠷᠢᠯ ᠣᠨᠴᠤᠭᠤᠢ ᠦᠰᠦᠭ᠎ᠦᠨ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ </div>
+		<table>
+	        <tr>
+	            <th>ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </th>
+	            <td>
+					<input type="text" name="cyrillic" th:value="${detail.cyrillic}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th rowspan="2"> 
+	            	ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+					<input type="text" name="mongol" th:value="${detail.mongol}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<div id="mongolSpelling" th:text="${detail.mongolSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/cyrillicmongolspecial/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=mongol]').keyup(function() {
+				$("#mongolSpelling").text(convertMongolToSpelling($('input[name=mongol]').val()));
+			});
+		});
+		</script>
+
+	</div>
+</body>
+</html>

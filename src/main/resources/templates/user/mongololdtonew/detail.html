@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/user/layout}">
+
+<head>
+<title>ᠮᠣᠩᠭᠤᠯ ᠪᠢᠴᠢᠭ᠎ᠦᠨ ᠬᠠᠭᠤᠴᠢᠨ᠎ᠠᠴᠠ ᠰᠢᠨ᠎ᠡ᠎ᠳᠦ ᠬᠦᠷᠪᠡᠭᠦᠯᠬᠦ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form id="myForm" th:action="@{/user/mongololdtonew/detail}" method="post">
+		<table>
+	        <tr>
+	            <td colspan=2>
+					<textarea id="mongolOld" name="mongolOld" th:text="${mongolOld}" th:class="${isFromMenksoft} ? mongolOldMenkSoft : mongolOld" style="width:400px;height:600px;"></textarea>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<a href="#" onclick="$('#myForm').submit();">ᠬᠥᠷᠪᠡᠭᠦᠯᠬᠦ</a>
+	            </td>
+	           	<td>
+					<input type="text" id="wordOld" name="wordOld" class="mongolOld"/>
+					<div id="wordOldSpelling">&nbsp;</div>
+					<input type="text" id="wordNew" name="wordNew" class="mongolNew"/>
+					<div id="wordNewSpelling">&nbsp;</div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td colspan=2>
+					<textarea id="mongolNew" name="mongolNew" th:text="${mongolNew}" class="mongolNew" style="width:400px;height:600px;"></textarea>
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=wordOld]').keyup(function() {
+				$("#wordOldSpelling").text(convertMongolToSpelling($('input[name=wordOld]').val()));
+			});
+			$('input[name=wordNew]').keyup(function() {
+				$("#wordNewSpelling").text(convertMongolToSpelling($('input[name=wordNew]').val()));
+			});
+		});
+		$('textarea#mongolOld').select(function(){
+		    var txtarea = document.getElementById("mongolOld");
+		    var start = txtarea.selectionStart;
+		    var finish = txtarea.selectionEnd;
+		    if( finish - start > 50 ) {
+		    	finish = start + 50;
+		    }
+		    var sel = txtarea.value.substring(start, finish);
+		    $("#wordOld").val(sel);
+			$("#wordOldSpelling").text(convertMongolToSpelling($('input[name=wordOld]').val()));
+		});
+		$('textarea#mongolNew').select(function(){
+		    var txtarea = document.getElementById("mongolNew");
+		    var start = txtarea.selectionStart;
+		    var finish = txtarea.selectionEnd;
+		    if( finish - start > 50 ) {
+		    	finish = start + 50;
+		    }
+		    var sel = txtarea.value.substring(start, finish);
+		    $("#wordNew").val(sel);
+			$("#wordNewSpelling").text(convertMongolToSpelling($('input[name=wordNew]').val()));
+		});
+        $('#isFromMenksoft').change(function() {
+	        if(this.checked) {
+	        	$("#mongolOld").attr('class', 'mongolOldMenkSoft');
+	        } else {
+	        	$("#mongolOld").attr('class', 'mongolOld');
+	        }
+	    });
+		</script>
+
+	</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠺᠢᠷᠢᠯ ᠣᠨᠴᠤᠭᠤᠢ ᠦᠰᠦᠭ᠎ᠦᠨ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ </title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠺᠢᠷᠢᠯ ᠣᠨᠴᠤᠭᠤᠢ ᠦᠰᠦᠭ᠎ᠦᠨ ᠣᠷᠴᠢᠭᠤᠯᠭ᠎ᠠ </div>
+		<form th:action="@{/editor/cyrillicmongolspecial/list}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}" />
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+		<table>
+			<tr>
+				<th>
+					 ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ(
+					<a th:href="@{/editor/cyrillicmongolspecial/detail(id=0,keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					 )
+				</th>
+				<th colspan="2">
+					ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ
+				</th>
+			</tr>
+			<tr th:each="entity : ${list}">
+				<td>
+					<a th:href="@{/editor/cyrillicmongolspecial/detail(id=${entity.id},keyword=${keyword})}">
+						<span th:text="${entity.cyrillic}"></span>
+					</a>
+				</td>
+				<td th:text="${entity.mongol}"></td>
+				<td th:text="${entity.mongolSpelling}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

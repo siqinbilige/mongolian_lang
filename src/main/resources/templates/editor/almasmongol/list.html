@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠠᠯᠮᠠᠰ᠎ᠤᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠠᠯᠮᠠᠰ᠎ᠤᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </div>
+		<form th:action="@{/editor/almasmongol/list}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}"  class="almas"/>
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+		<table>
+			<tr>
+				<th>
+					 ᠠᠯᠮᠠᠰ(
+					<a th:href="@{/editor/almasmongol/detail(id=0,keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					 )
+				</th>
+				<th colspan="5">
+					ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ( <span th:text="${count}"></span> )
+				</th>
+			</tr>
+			<tr th:each="entity : ${list}">
+				<td>
+					<a th:href="@{/editor/almasmongol/detail(id=${entity.id},keyword=${keyword})}">
+						<span th:text="${entity.almas}" class="almas"></span>
+					</a>
+				</td>
+				<td th:text="${entity.mongol}"></td>
+				<td th:text="${entity.mongolSpelling}"></td>
+				<td>
+					<span id="confidence" th:text="${entity.confidence}"></span>
+					<span th:switch="${entity.confidence}">
+						<span th:case="'75'" style="background-color:red">△</span>
+						<span th:case="'*'">△</span>
+					</span>
+				</td>
+				<td th:text="${entity.mongol2}"></td>
+				<td th:text="${entity.mongol2Spelling}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

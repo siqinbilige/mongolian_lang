@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠣᠯᠠᠨ ᠤᠳᠭᠠᠲᠤ ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/cyrillicmongolmultirelation/detail}" method="post">
+		<input type="hidden" name="parentId" th:value="${parentId}" />
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+
+		<div>ᠣᠯᠠᠨ ᠤᠳᠭᠠᠲᠤ ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </div>
+		<table>
+	        <tr>
+	            <th>ᠡᠮᠦᠨᠡᠬᠢ ᠦᠭᠡ </th>
+	            <td>
+					<input type="text" name="cyrillicPrev" th:value="${detail.cyrillicPrev}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th></th>
+				<td>
+					<span th:text="${parentEntity.cyrillic}"></span>
+				</td>
+	        </tr>
+	        <tr>
+	            <th>ᠬᠣᠢᠨᠠᠬᠢ ᠦᠭᠡ </th>
+	            <td>
+					<input type="text" name="cyrillicNext" th:value="${detail.cyrillicNext}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠮᠣᠩᠭᠤᠯ </th>
+	            <td>
+					<input type="text" name="mongol" th:value="${detail.mongol}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th></th>
+	            <td>
+					<div id="mongolSpelling" th:text="${detail.mongolSpelling}">
+					</div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/cyrillicmongolmultirelation/list(parentId=${parentId}, keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=mongol]').keyup(function() {
+				$("#mongolSpelling").text(convertMongolToSpelling($('input[name=mongol]').val()));
+			});
+		});
+		</script>
+
+	</div>
+</body>
+</html>

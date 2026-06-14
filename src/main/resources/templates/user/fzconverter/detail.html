@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/fangzheng/layout}">
+<head>
+<title>ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+<div layout:fragment="content">
+	<form id="myForm"  method="post" enctype="multipart/form-data" th:action="@{/user/fzconverter/}" th:object="${form}">
+		<input type="hidden" id="flag" name="flag">
+		<input type="hidden" id="flag2" name="flag2">
+		<input type="hidden" id="convertTypeOrg" name="convertTypeOrg" th:value="${convertType}">
+		<textarea id="srcText" name="srcText" style="display:none;"></textarea>
+		<table style="margin-left: auto;margin-right: auto;">
+			<tr>
+				<td class="noBorder" align="center">
+					<div class="input-group">
+						<span th:each="item : ${convertTypeMap}">
+							&nbsp;
+							<input type="radio" name="convertType" th:value="${item.key}" th:id="${item.key}" th:checked="${item.key == convertType}"/>
+							<label th:for="${item.key}" th:text="${item.value}" ></label>
+						</span>&nbsp;&nbsp;
+						&nbsp;&nbsp;
+						<button type="button" id="textButtonToRight" class="btn btn-secondary">编码转换校对 ⇨</button>
+						&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+						<button type="button" id="textButtonToLeft" class="btn btn-secondary">⇦ 编码转换</button>
+					</div>
+				</td>
+				<td class="noBorder">
+					<div class="input-group">
+						<div class="custom-file">
+						  <input type="file" class="custom-file-input" name="fileName" id="fileName" accept=".txt,.xml,.mbd">
+						  <label class="custom-file-label" for="customFile" data-browse="选择"></label>
+						</div>
+						<div class="input-group-append">
+							<button type="button" id="fileButton" class="btn btn-secondary">校对</button>
+							&nbsp;<button type="button" id="fileButtonFangZheng" class="btn btn-secondary">转向方正编码</button>
+							&nbsp;<button type="button" id="fileButtonUnicode" class="btn btn-secondary">转向标准编码</button>
+						</div>
+					</div>
+				</td>
+			</tr>
+			<tr>
+				<td class="noBorder">
+					<div id="srcTextDiv" contentEditable=true style="width:500px;height:500px;" class="form-control mongolDiv" th:utext="${srcText}"></div>
+				</td>
+				<td class="noBorder">
+					<div id="desTextDiv" contentEditable=true style="width:500px;height:500px;" class="form-control mongolDiv" th:utext="${desText}"></div>
+				</td>
+			</tr>
+		</table>
+	</form>
+
+	<script>
+	$(document).ready(function() {
+	    $('#myForm input').on('change', function() {
+			var convertType = $('input[name=convertType]:checked', '#myForm').val(); 
+			if( convertType === "2" ) {
+				$('#srcTextDiv').css("font-family", "'Mongolian Test'");
+				$("#textButtonToLeft").prop("disabled", true);
+				$("#fileButton").show();
+				$("#fileButtonFangZheng").show();
+				$("#fileButtonUnicode").hide();
+			} else if( convertType === "9" ) {
+				$('#srcTextDiv').css("font-family", "'Mongolian Baiti'");
+				$("#textButtonToLeft").prop("disabled", false);
+				$("#fileButton").hide();
+				$("#fileButtonFangZheng").hide();
+				$("#fileButtonUnicode").show();
+			}
+		});
+
+	    $('.custom-file-input').on('change',function(){
+	    	  $(this).next('.custom-file-label').html($(this)[0].files[0].name);
+	   	})
+
+	   	$('#textButtonToRight').on('click', function() {
+	   		$('#flag').val( "right" );
+	    	$('#srcText').val( html2Text($('#srcTextDiv').html()) );
+	    	$('#myForm').submit();
+	   	});
+
+	   	$('#textButtonToLeft').on('click', function() {
+	   		$('#flag').val( "left" );
+	    	$('#srcText').val( html2Text($('#desTextDiv').html()) );
+	    	$('#myForm').submit();
+	   	});
+
+	   	$('#fileButton').on('click', function() {
+	   		$('#flag').val( "file" );
+	   		$('#flag2').val( "" );
+	    	$('#myForm').submit();
+	   	});
+
+	   	$('#fileButtonFangZheng').on('click', function() {
+	   		$('#flag').val( "file" );
+	   		$('#flag2').val( "FangZheng" );
+	    	$('#myForm').submit();
+	   	});
+
+	   	$('#fileButtonUnicode').on('click', function() {
+	   		$('#flag').val( "file" );
+	   		$('#flag2').val( "Unicode" );
+	    	$('#myForm').submit();
+	   	});
+
+	   	if( $("#convertTypeOrg").val() === "2" ) {
+			$('#srcTextDiv').css("font-family", "'Mongolian Test'");
+			$("#textButtonToLeft").prop("disabled", true);
+			$("#fileButton").show();
+			$("#fileButtonFangZheng").show();
+			$("#fileButtonUnicode").hide();
+	   	} else {
+			$('#srcTextDiv').css("font-family", "'Mongolian Baiti'");
+			$("#textButtonToLeft").prop("disabled", false);
+			$("#fileButton").hide();
+			$("#fileButtonFangZheng").hide();
+			$("#fileButtonUnicode").show();
+	   	}
+	   	
+	});
+	
+	</script>
+</div>
+
+</body>
+</html>

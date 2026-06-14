@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠪᠠᠢᠴᠠᠭᠠᠯᠲᠠ</title>
+<meta name="keywords" content="ᠪᠠᠢᠴᠠᠭᠠᠯᠲᠠ" />
+<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div th:if="${param.error}">ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ ᠪᠤᠶᠤ ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ ᠴᠢᠨᠢ ᠪᠤᠷᠤᠭᠤ ᠪᠠᠢᠨ᠎ᠠ᠃</div>
+		<div th:if="${param.logout}"></div>
+		<form th:action="@{/login}" method="post">
+			<div>
+				<label>ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ : <input type="text" name="username" />
+				</label>
+			</div>
+			<div>
+				<label>ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ : <input type="password" name="password" />
+				</label>
+			</div>
+			<div>
+				<input type="submit" value="ᠰᠢᠯᠭᠠᠬᠤ" />
+			</div>
+		</form>
+	</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠪᠤᠰᠤᠳ ᠲᠣᠯᠢ </title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠪᠤᠰᠤᠳ ᠲᠣᠯᠢ </div>
+		<form th:action="@{/editor/verticaldictionary/list}" method="post">
+			<div>
+				<select name="dicType">
+					<option th:each="item : ${dicTypeList}" th:value="${item.key}" th:text="${item.value}" th:selected="${item.key} == *{dicType}"></option>
+				</select>
+			</div>
+			<input type="text" name="keyword" th:value="${keyword}" />
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+		<table>
+			<tr>
+				<th>
+					 ᠦᠰᠦᠭ(
+					<a th:href="@{/editor/verticaldictionary/detail(id=0,keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					 )
+				</th>
+				<th>
+					ᠤᠩᠰᠢᠯᠭ᠎ᠠ
+				</th>
+			</tr>
+			<tr th:each="entity : ${list}">
+				<td>
+					<a th:href="@{/editor/verticaldictionary/detail(id=${entity.id},keyword=${keyword})}">
+						<span th:text="${entity.word}"></span>
+					</a>
+				</td>
+				<td th:text="${entity.pronunciation}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

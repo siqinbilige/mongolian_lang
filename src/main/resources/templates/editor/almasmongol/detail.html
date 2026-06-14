@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠠᠯᠮᠠᠰ᠎ᠤᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/almasmongol/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+		<input type="hidden" id="delete" name="delete" th:value="0" />
+
+		<div>ᠠᠯᠮᠠᠰ᠎ᠤᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </div>
+		<table>
+	        <tr>
+	            <th>ᠠᠯᠮᠠᠰ </th>
+	            <td>
+					<input type="text" name="almas" th:value="${detail.almas}" readonly class="almas"/>
+					<a th:href="@{'/editor/almasmongol/delete?id=' + ${detail.id} }">
+						ᠭᠡᠭᠡᠴᠢᠬᠡᠶ᠎ᠡ
+					</a>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th rowspan="5"> 
+	            	ᠮᠣᠩᠭᠤᠯ<br>ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+					<input type="text" name="mongol" th:value="${detail.mongol}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<div id="mongolSpelling" th:text="${detail.mongolSpelling}">
+					</div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<span id="confidence" th:text="${detail.confidence}"></span>
+					<span th:switch="${detail.confidence}">
+						<span th:case="'75'" style="background-color:red">△</span>
+						<span th:case="'*'">△</span>
+					</span>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<input type="text" name="mongol2" th:value="${detail.mongol2}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<div id="mongol2Spelling" th:text="${detail.mongol2Spelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/almasmongol/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            </th>
+	            <td>
+					<a href="javascript:ajaxPost();">ᠡᠷᠢᠬᠦ</a>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+					<a href="javascript:$('#delete').val(1);$('form').submit();">ᠭᠡᠭᠡᠬᠦ</a>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            </td>
+	            <td>
+					<div id="wordList" style="background-color: #EEEEEE;"></div>
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=mongol]').keyup(function() {
+				$("#mongolSpelling").text(convertMongolToSpelling($('input[name=mongol]').val()));
+			});
+		});
+		$(document).ready(function() {
+			$('input[name=mongol2]').keyup(function() {
+				$("#mongol2Spelling").text(convertMongolToSpelling($('input[name=mongol2]').val()));
+			});
+		});
+
+		function ajaxPost() {
+			$.ajax({
+				url : $('meta[name=context-path]').attr("content") + "editor/mongolwordread",
+				cache: false,
+				type : "POST",
+				data : {
+					"keyword" : $('input[name=mongol]').val()
+				}
+			}).done(function(data, textStatus, jqXHR) {
+				var html = "";
+				$.each(data, function( index, value ) {
+					html += value+"<br>";
+				});
+				$("#wordList").html(html);
+			}).fail(function(jqXHR, textStatus, errorThrown) {
+				alert(jqXHR.status);
+			}).always(function() {
+			});
+		}
+		</script>
+
+	</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ᠎ᠦᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ᠎ᠦᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </div>
+		<form th:action="@{/editor/cyrillicmongol/list}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}" />
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+            <br>
+            <input type="checkbox" id="isCorrect" name="isCorrect" value="1" th:checked="${isCorrect==1}" />
+            <label for="isCorrect">ᠵᠥᠪ</label> 
+            <input type="checkbox" id="notTranslated" name="notTranslated" value="1" th:checked="${notTranslated==1}" />
+            <label for="isCorrect">
+            	ᠣᠷᠴᠢᠭᠤᠯᠤᠭ᠎ᠠ ᠦᠭᠡᠢ
+            </label>
+		</form>
+		<table>
+			<tr>
+				<th colspan="2">
+					 ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ(
+					<a th:href="@{/editor/cyrillicmongol/detail(id=0, keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					 )
+				</th>
+				<th colspan="4">
+					ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ
+				</th>
+			</tr>
+			<tr th:each="entity : ${list}">
+				<td>
+					<span th:if="${entity.isCorrect==1}" style="color:green">◎</span>
+				</td>
+				<td>
+					<a th:href="@{/editor/cyrillicmongol/detail(id=${entity.id},keyword=${keyword})}">
+						<span th:text="${entity.cyrillic}"></span>
+					</a>
+				</td>
+				<td th:text="${entity.mongol}"></td>
+				<td th:text="${entity.mongolSpelling}"></td>
+				<td th:text="${entity.mongolOther}"></td>
+				<td th:text="${entity.mongolOtherSpelling}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

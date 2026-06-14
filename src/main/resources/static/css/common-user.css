@@ -1,0 +1,152 @@
+* {
+	margin: 0px;
+	padding: 0px;
+}
+
+body {
+	height:99%;
+	margin: 1px;
+	padding: 1px;
+//	background-color: rgb(242, 237, 217);
+}
+
+table {
+	border-collapse: collapse;
+}
+
+th, td {
+	border: 1px solid #888;
+	padding: 5px;
+	text-align: left;
+}
+
+hr {
+	margin-left:10px;
+	margin-right:10px;
+	border: 0;
+	width: 0;
+	border-left: 1px solid rgba(0, 0, 0, 0.3);
+	border-right: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.headerTitle {
+	margin: 0px;
+	padding: 0px;
+	margin-top:10px;
+	margin-bottom:10px;
+	font-size : 48px;
+}
+
+.topTitle {
+	font-family: 'Mongolian Test', Serif;
+	font-size : 36px;
+}
+
+a {
+	text-decoration: none;
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+}
+
+a:hover,
+a:active {
+	outline: 0;
+}
+
+a,a:after,a:visited {
+	margin: 0px;
+	padding: 2px;
+	color : #000000;
+	text-align: left;
+	white-space: nowrap;
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+	text-decoration: none;
+}
+
+a:hover {
+	margin: 0px;
+	padding: 2px;
+	color: #000000;
+	background-color: #BEBEBE;
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+}
+
+input.keyword {
+	height: 200px;
+}
+
+.menksoft {
+	font-family: 'Menksoft_web Font', 'Mongolian Test', Serif;
+	text-orientation: sideways-right;
+}
+
+.almas {
+	font-family: 'Mongolian Test Pua', 'Mongolian Test', Serif;
+	text-orientation: sideways-right;
+}
+
+.sainbilig {
+	font-family: 'Symn2008', 'Mongolian Test', Serif;
+	text-orientation: sideways-right;
+}
+
+.title {
+	font-family: 'Mongolian Test', Serif;
+	font-size : 24px;
+}
+
+#submit {
+	display: none;
+}
+
+.checked {
+	color:red;
+}
+
+.mongolOld {
+	font-family: 'Mongolian Old', Serif;
+	font-size : 24px;
+}
+
+.mongolOldMenkSoft {
+	font-family: 'MenkSoft Old', Serif;
+	font-size : 24px;
+}
+
+.mongolNew {
+	font-family: 'Mongolian Test', Serif;
+	font-size : 24px;
+}
+
+.mongolFangZheng {
+	font-family: 'FZMWBTOT_Unicode', Serif;
+	font-size : 24px;
+}
+
+.noBorder {
+    border:none !important;
+}
+
+.mongolDiv {
+	overflow-y: auto;
+	font-family: 'Mongolian Test', Serif;
+	font-size : 24px;
+
+	writing-mode: tb-lr;
+	writing-mode: vertical-lr;
+
+	-webkit-text-orientation: sideways-right;
+
+	text-justify: inter-ideograph;
+	text-align:justify;
+}
+
+.custom-file {
+  overflow: hidden;
+}
+
+.custom-file-label {
+  white-space: nowrap;
+}

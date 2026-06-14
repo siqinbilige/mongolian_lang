@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠭᠠᠷᠴᠠᠭ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/administrator/menu/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+
+		<table>
+	        <tr>
+	            <th>ᠭᠠᠷᠴᠠᠭ</th>
+	            <td>
+					<input type="text" name="menuName" th:value="${detail.menuName}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠵᠠᠯᠭᠠᠭᠤᠷ</th>
+	            <td>
+					<input type="menuUrl" name="menuUrl" th:value="${detail.menuUrl}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠲᠤᠰᠢᠶᠠᠯ</th>
+	            <td>
+					<input type="authority" name="authority" th:value="${detail.authority}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠳᠡᠰ ᠳᠠᠷᠠᠭ᠎ᠠ</th>
+	            <td>
+					<input type="menuOrder" name="menuOrder" th:value="${detail.menuOrder}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠪᠠᠢᠳᠠᠯ</th>
+	            <td>
+					<select name="active">
+						<option th:each="item : ${enableds}" th:value="${item.key}" th:text="${item.value}" th:selected="${item.key} == *{detail.active}"></option>
+					</select>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/administrator/menu/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>	            	
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+	</div>
+</body>
+</html>

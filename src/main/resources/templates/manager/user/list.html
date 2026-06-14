@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ</title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ </div>
+		<form th:action="@{/manager/user/list}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}" />
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+
+		<table>
+			<tr>
+				<th>
+					ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ(
+					<a th:href="@{/manager/user/detail(id=0,keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					)
+				</th>
+			</tr>
+			<tr th:each="oneUser : ${list}">
+				<td>
+					<a th:href="@{/manager/user/detail(id=${oneUser.id},keyword=${keyword})}">
+						<span th:text="${oneUser.username}"></span>
+					</a>
+				</td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

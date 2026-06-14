@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠺᠢᠷᠢᠯ ᠶᠡᠬᠡ ᠲᠣᠯᠢ ᠵᠠᠰᠠᠬᠤ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/cyrillicbigdictionary/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+
+		<div>ᠺᠢᠷᠢᠯ ᠶᠡᠬᠡ ᠲᠣᠯᠢ ᠵᠠᠰᠠᠬᠤ </div>
+		<table>
+	        <tr>
+	            <th>ID</th>
+	            <td>
+					<input type="text" name="id" th:value="${detail.id}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>PID</th>
+	            <td>
+					<input type="text" name="parentId" th:value="${detail.parentId}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </th>
+	            <td>
+					<input type="text" name="word" th:value="${detail.word}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ </th>
+	            <td>
+					<input type="text" name="mongol" th:value="${detail.mongol}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th></th>
+	            <td>
+					<div id="mongolSpelling" th:text="${detail.mongolSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	ᠲᠠᠢᠯᠪᠤᠷᠢ
+	            </th>
+	            <td>
+	            	<textarea rows="16" cols="30" name="description"  th:field="*{detail.description}" style="writing-mode:horizontal-tb"></textarea>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            </th>
+	            <td>
+					<div id="descriptionMongol" th:text="${detail.descriptionMongol}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+		            <div th:if="${detail.parentId <= 0}">
+		            	<a th:href="@{/editor/cyrillicbigdictionary/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+		            </div>
+		            <div th:if="${detail.parentId > 0}">
+		            	<a th:href="@{/editor/cyrillicbigdictionary/detail(keyword=${keyword},id=${detail.parentId})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            	</div>
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+
+		</form>
+		<br>
+		<table th:if="${not #lists.isEmpty(phraseList)}">
+			<tr>
+				<th>
+					 ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ
+				</th>
+				<th>
+					ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ
+				</th>
+			</tr>
+			<tr th:each="entity : ${phraseList}">
+				<td>
+					<span th:text="${entity.word}"></span>
+					<a th:href="@{'/editor/cyrillicbigdictionary/detail?id=' + ${entity.id} + '&keyword='+ ${keyword} }">
+					*
+					</a>
+					<br>
+					<span th:text="${entity.mongol}"></span>
+				</td>
+				<td>
+					<span th:text="${entity.description}"></span>
+					<br>
+					<span th:text="${entity.descriptionMongol}"></span>
+				</td>
+			</tr>
+		</table>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=mongool]').keyup(function() {
+				$("#mongolSpelling").text(convertMongolToSpelling($('input[name=mongol]').val()));
+			});
+		});
+		</script>
+
+	</div>
+</body>
+</html>

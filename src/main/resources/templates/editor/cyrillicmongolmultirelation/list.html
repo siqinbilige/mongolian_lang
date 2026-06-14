@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠣᠯᠠᠨ ᠤᠳᠭᠠᠲᠤ ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠣᠯᠠᠨ ᠤᠳᠭᠠᠲᠤ ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ </div>
+		<form th:action="@{/editor/cyrillicmongolmultirelation/list}" method="post">
+			<input type="hidden" name="parentId" th:value="${parentId}" />
+		</form>
+		<table>
+			<tr>
+				<th colspan="4">
+					 ᠺᠢᠷᠢᠯ ᠦᠰᠦᠭ(
+					<a th:href="@{/editor/cyrillicmongolmultirelation/detail(parentId=${parentId} , id=0, keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					 )
+	            	<a th:href="@{/editor/cyrillicmongolmulti/list(parentId=${parentId}, keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+				</th>
+			</tr>
+			<tr th:each="entity : ${list}">
+				<td>
+					<span th:text="${entity.cyrillicPrev}"></span>
+				</td>
+				<td>
+					<span th:text="${parentEntity.cyrillic}"></span>
+				</td>
+				<td>
+					<span th:text="${entity.cyrillicNext}"></span>
+				</td>
+				<td>
+					<a th:href="@{/editor/cyrillicmongolmultirelation/detail(parentId=${parentId}, id=${entity.id},keyword=${keyword})}">
+						<span th:text="${entity.mongol}"></span>
+					</a>
+				</td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

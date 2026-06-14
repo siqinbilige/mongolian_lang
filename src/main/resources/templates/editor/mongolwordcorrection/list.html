@@ -1,0 +1,45 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ </title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ </div>
+		<form th:action="@{/editor/mongolwordcorrection/list}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}" class="keyword"/>
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+		<table>
+			<tr>
+				<th colspan="2">
+					 ᠪᠤᠷᠤᠭᠤ ᠦᠰᠦᠭ(
+					<a th:href="@{/editor/mongolwordcorrection/detail(id=0,keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					 )
+				</th>
+				<th colspan="2">
+					ᠵᠥᠪ ᠦᠰᠦᠭ
+				</th>
+			</tr>
+			<tr th:each="entity : ${list}">
+				<td>
+					<a th:href="@{/editor/mongolwordcorrection/detail(id=${entity.id},keyword=${keyword})}">
+						<span th:text="${entity.invalidWord}"></span>
+					</a>
+				</td>
+				<td th:text="${entity.invalidWordSpelling}"></td>
+				<td th:text="${entity.validWord}"></td>
+				<td th:text="${entity.validWordSpelling}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

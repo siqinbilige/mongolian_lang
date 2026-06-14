@@ -1,0 +1,95 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠮᠣᠩᠭᠤᠯ ᠲᠣᠯᠢ ᠵᠠᠰᠠᠬᠤ</title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/mongoldictionary/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+
+		<div>ᠮᠣᠩᠭᠤᠯ ᠲᠣᠯᠢ  ᠵᠠᠰᠠᠬᠤ</div>
+		<table>
+	        <tr>
+	            <th>ᠠᠢᠮᠠᠭ</th>
+	            <td>
+					<select name="wordType">
+						<option th:each="item : ${wordType}" th:value="${item.key}" th:text="${item.value}" th:selected="${item.key} == *{detail.wordType}"></option>
+					</select>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠦᠰᠦᠭ</th>
+	            <td>
+					<input type="text" name="word" th:value="${detail.word}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th></th>
+	            <td>
+					<div id="wordSpelling" th:text="${detail.wordSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th></th>
+	            <td>
+					<input type="text" name="wordOther" th:value="${detail.wordOther}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th></th>
+	            <td>
+					<div id="wordOtherSpelling" th:text="${detail.wordOtherSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠤᠩᠰᠢᠯᠭ᠎ᠠ</th>
+	            <td>
+					<input type="text" name="pronunciation" th:value="${detail.pronunciation}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠲᠠᠢᠯᠠᠪᠤᠷᠢ </th>
+	            <td>
+	            	<textarea rows="10" cols="20" name="description"  th:field="*{detail.description}"></textarea>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/mongoldictionary/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>	            	
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<table>
+			<tr th:each="onePhrase : ${phraseList}">
+				<td><a
+					th:href="@{'/editor/mongoldictionary/phrase?id=' + ${onePhrase.id} }">
+						<span th:text="${onePhrase.phrase}"></span>
+				</a></td>
+				<td th:text="${onePhrase.description}"></td>
+			</tr>
+		</table>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=word]').keyup(function() {
+				$("#spelling").text(convertMongolToSpelling($('input[name=word]').val()));
+			});
+		});
+		</script>
+
+	</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠮᠣᠩᠭᠤᠯ ᠲᠣᠯᠢ᠎ᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ᠎ᠠ ᠦᠭᠡ ᠵᠠᠰᠠᠬᠤ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/mongoldictionary/phrase}" method="post">
+		<input type="hidden" name="id" th:value="${phrase.id}" />
+		<input type="hidden" name="wordId" th:value="${phrase.wordId}" />
+
+		<div>ᠮᠣᠩᠭᠤᠯ ᠲᠣᠯᠢ᠎ᠶᠢᠨ ᠬᠣᠯᠪᠤᠭ᠎ᠠ ᠦᠭᠡ ᠵᠠᠰᠠᠬᠤ </div>
+		<table>
+	        <tr>
+	            <th>ᠬᠣᠯᠪᠤᠭ᠎ᠠ ᠦᠭᠡ</th>
+	            <td>
+					<input type="text" name="phrase" th:value="${phrase.phrase}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠲᠠᠢᠯᠠᠪᠤᠷᠢ </th>
+	            <td>
+	            	<textarea rows="10" cols="20" name="description"  th:field="*{phrase.description}"></textarea>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/mongoldictionary/detail(keyword=${keyword},id=${phrase.wordId})}">ᠪᠤᠴᠠᠬᠤ </a>	            	
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+		</form>
+	</div>
+</body>
+</html>

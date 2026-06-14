@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/mongolword/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+		<input type="hidden" id="delete" name="delete" th:value="0" />
+
+		<div>ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ ᠵᠠᠰᠠᠬᠤ</div>
+		<table>
+	        <tr>
+	            <th>ᠠᠢᠮᠠᠭ</th>
+	            <td>
+					<label th:each="item : ${wordType}">
+						<input type="radio" name="wordType" th:value="${item.key}" th:text="${' '+item.value}" th:field="*{detail.wordType}"/><br>
+					</label>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠦᠰᠦᠭ</th>
+	            <td>
+					<input type="text" name="word" th:value="${detail.word}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠪᠢᠴᠢᠯᠭᠡ</th>
+	            <td>
+					<div id="spelling" th:text="${detail.spelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠤᠩᠰᠢᠯᠭ᠎ᠠ</th>
+	            <td>
+					<input type="text" name="pronunciation" th:value="${detail.pronunciation}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠦᠨᠳᠦᠰᠦ</th>
+	            <td>
+					<input type="text" name="rootWord" th:value="${detail.rootWord}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠨᠡᠮᠡᠭᠳᠡᠭᠰᠡᠨ</th>
+	            <td>
+					<input type="text" name="increase" th:value="${detail.increase}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠭᠡᠭᠡᠭᠳᠡᠭᠰᠡᠨ</th>
+	            <td>
+					<input type="text" name="decrease" th:value="${detail.decrease}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠳᠠᠭᠠᠪᠤᠷᠢ</th>
+	            <td>
+					<input type="text" name="supplement" th:value="${detail.supplement}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/mongolword/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            </th>
+	            <td>
+					<a th:href="@{/editor/mongolword/detail(id=0,keyword=${keyword})}">ᠱᠢᠨ᠎ᠡ</a>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+					<a href="javascript:$('#delete').val(1);$('form').submit();">ᠭᠡᠭᠡᠬᠦ</a>
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=word]').keyup(function() {
+				$("#spelling").text(convertMongolToSpelling($('input[name=word]').val()));
+			});
+		});
+		</script>
+
+	</div>
+</body>
+</html>

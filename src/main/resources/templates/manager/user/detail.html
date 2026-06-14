@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/manager/user/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+
+		<div>ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ ᠵᠠᠰᠠᠬᠤ</div>
+		<table>
+	        <tr>
+	            <th>ᠬᠡᠷᠡᠭᠯᠡᠭᠴᠢ</th>
+	            <td>
+					<input type="text" name="username" id="" th:value="${detail.username}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠨᠢᠭᠤᠴᠠ ᠦᠭᠡ</th>
+	            <td>
+					<input type="password" name="password" th:value="${detail.password}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠵᠡᠷᠭᠡ</th>
+	            <td>
+		            <ul>
+						<li th:each="oneRole:${authorities}">
+	                		<input type="checkbox" name="roles" th:id="${oneRole[0]}" th:value="${oneRole[0]}" th:checked="${oneRole[2]}"/>
+	                		<label th:for="${oneRole[0]}" th:text="${oneRole[1]}"></label>
+						</li>
+		            </ul>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>ᠠᠮᠢᠳᠤ</th>
+	            <td>
+					<select name="enabled">
+						<option th:each="item : ${enableds}" th:value="${item.key}" th:text="${item.value}" th:selected="${item.key} == *{detail.enabled}"/>
+					</select>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/manager/user/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>	            	
+	            </th>
+	            <td>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+	</div>
+</body>
+</html>

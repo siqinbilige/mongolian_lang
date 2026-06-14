@@ -1,0 +1,14 @@
+德力海旧编码转新编码程序模块。
+	UtilsMongolianOldToNew.java	转换主模块
+		 实际使用的时候调用convert函数。
+	UtilsMongolianDagabvri.java 附加成分优化模块
+
+主要转换细节
+1. 无效的FVS，MVS过滤。
+2. 用MVS替换NNBSP。
+3. 辅音前g的特殊处理。
+4. 字头以外的s+i转sh+i处理。
+5. 词末的y转i。
+6. MVS前的i转y。
+7. 附加成分的优化及阴阳性纠正处理。
+8. FEXX符号转30XX处理。

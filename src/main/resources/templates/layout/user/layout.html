@@ -1,0 +1,38 @@
+﻿<!DOCTYPE html>
+<html
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+<head>
+	<title layout:title-pattern="$CONTENT_TITLE | $LAYOUT_TITLE">ᠮᠣᠩᠭᠤᠯ ᠪᠢᠴᠢᠭ</title>
+
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+	<meta name="context-path" th:content="@{/}"/>
+
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+	<link rel="stylesheet" media="all" th:href="@{'/css/fontface/'+${fontPath}+'/fontface.css?ver=' + ${version}}" />
+	<link rel="stylesheet" media="all" th:href="@{'/css/common.css?ver=' + ${version}}" />
+	<!--[if lt IE 9]>
+    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
+    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+	<![endif]-->
+	<script type="text/javascript" th:src="@{/webjars/jquery/3.5.1/jquery.min.js}"></script>
+	<script type="text/javascript" th:src="@{/js/script.js}"></script>
+
+
+
+</head>
+
+<body>
+	<div layout:replace="~{layout/user/header::header}"></div>
+	<div layout:replace="~{layout/user/navi::navbar}"></div>
+	<div id="content">
+		<div layout:fragment="content" th:remove="tag"></div>
+	</div>
+	<div layout:replace="~{layout/user/footer::footer}"></div>
+</body>
+
+</html>

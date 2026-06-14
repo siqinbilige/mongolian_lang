@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+	<title>ᠮᠣᠩᠭᠤᠯ ᠵᠥᠪ ᠦᠰᠦᠭ</title>
+	<meta name="keywords" content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description" content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<div>ᠮᠣᠩᠭᠤᠯ ᠵᠥᠪ ᠦᠰᠦᠭ </div>
+		<form th:action="@{/editor/mongolword/listPost}" method="post">
+			<input type="text" name="keyword" th:value="${keyword}" class="keyword"/>
+			<label for="isAmbiguous">
+		        <input type="checkbox" id="isAmbiguous" name="isAmbiguous"th:checked="${isAmbiguous}" th:value="true"/> ᠳᠦᠷᠰᠦ ᠢᠵᠢᠯᠢ
+	        </label>
+			<input type="submit" value="ᠡᠷᠢᠶ᠎ᠡ" />
+		</form>
+		
+		<table>
+			<tr>
+				<th colspan="2">
+					ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ(
+					<a th:href="@{/editor/mongolword/detail(id=0,keyword=${keyword})}">
+						ᠨᠡᠮᠡᠶ᠎ᠡ
+					</a>
+					)
+				</th>
+				<th>
+					ᠤᠩᠰᠢᠯᠭ᠎ᠠ
+				</th>
+			</tr>
+			<tr th:each="oneMongolWord : ${list}">
+				<td>
+					<a th:href="@{/editor/mongolword/detail(id=${oneMongolWord.id},keyword=${keyword})}">
+						<span th:text="${oneMongolWord.word}"></span>
+					</a>
+				</td>
+				<td th:text="${oneMongolWord.spelling}"></td>
+				<td th:text="${oneMongolWord.pronunciation}"></td>
+			</tr>
+		</table>
+	</div>
+</body>
+</html>

@@ -1,0 +1,39 @@
+@font-face {
+	font-family: 'Mongolian Old';
+    src: local('Mongolian Test'), url('MongolianOld.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'MenkSoft Old';
+    src: local('Mongolian Test'), url('MenkSoftOld.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'Mongolian Test';
+    src: local('Mongolian Test'), url('MongolianTest.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'Menksoft_web Font';
+    src: local('Menksoft_web Font'), url('Menksoft_web.TTF') format('truetype');
+}
+
+@font-face {
+	font-family: 'Menksoft2012';
+    src: local('Menksoft2012'), url('Menksoft2012.woff') format('woff');
+}
+
+@font-face {
+	font-family: 'Symn2008';
+    src: local('Symn2008'), url('symn2008.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'hasMWhwt';
+    src: local('hasMWhwt'), url('HASMWHWT.TTF') format('truetype');
+}
+
+@font-face {
+	font-family: 'Mongolian Test Pua';
+    src: local('Mongolian Test Pua'), url('MongolianTestPua.ttf') format('truetype');
+}

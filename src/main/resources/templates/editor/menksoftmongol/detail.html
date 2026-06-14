@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/layout}">
+
+<head>
+<title>ᠮᠥᠩᠬᠡᠭᠠᠯ᠎ᠤᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form th:action="@{/editor/menksoftmongol/detail}" method="post">
+		<input type="hidden" name="id" th:value="${detail.id}" />
+		<input type="hidden" name="keyword" th:value="${keyword}" />
+		<input type="hidden" id="delete" name="delete" th:value="0" />
+
+		<div>ᠮᠥᠩᠬᠡᠭᠠᠯ᠎ᠤᠨ ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </div>
+		<table>
+	        <tr>
+	            <th>ᠮᠥᠩᠬᠡᠭᠠᠯ </th>
+	            <td>
+					<input type="text" name="menksoft" th:value="${detail.menksoft}" readonly class="menksoft"/>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th rowspan="2"> 
+	            	ᠮᠣᠩᠭᠤᠯ ᠦᠰᠦᠭ
+	            </th>
+	            <td>
+					<input type="text" name="mongol" th:value="${detail.mongol}" />
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+					<div id="mongolSpelling" th:text="${detail.mongolSpelling}"></div>
+	            </td>
+	        </tr>
+	        <tr>
+	            <th>
+	            	<a th:href="@{/editor/menksoftmongol/list(keyword=${keyword})}">ᠪᠤᠴᠠᠬᠤ </a>
+	            </th>
+	            <td>
+					<a href="javascript:ajaxPost();">ᠡᠷᠢᠬᠦ</a>
+					<input type="submit" value="ᠬᠠᠳᠠᠭᠠᠯᠠᠨ᠎ᠠ" />
+					<a href="javascript:$('#delete').val(1);$('form').submit();">ᠭᠡᠭᠡᠬᠦ</a>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td>
+	            </td>
+	            <td>
+					<div id="wordList" style="background-color: #EEEEEE;"></div>
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+		<script>
+		$(document).ready(function() {
+			$('input[name=mongol]').keyup(function() {
+				$("#mongolSpelling").text(convertMongolToSpelling($('input[name=mongol]').val()));
+			});
+
+			$("input[name='mongol']").select();
+			$("input[name='mongol']").focus();
+		});
+
+		function ajaxPost() {
+			$.ajax({
+				url : $('meta[name=context-path]').attr("content") + "editor/mongolwordread",
+				cache: false,
+				type : "POST",
+				data : {
+					"keyword" : $('input[name=mongol]').val()
+				}
+			}).done(function(data, textStatus, jqXHR) {
+				var html = "";
+				$.each(data, function( index, value ) {
+					html += value+"<br>";
+				});
+				$("#wordList").html(html);
+				$("input[name='mongol']").focus();
+			}).fail(function(jqXHR, textStatus, errorThrown) {
+				alert(jqXHR.status);
+			}).always(function() {
+			});
+		}
+		</script>
+
+	</div>
+</body>
+</html>

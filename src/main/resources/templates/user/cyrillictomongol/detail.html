@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{layout/user/layout}">
+
+<head>
+<title>ᠬᠦᠷᠪᠡᠭᠦᠯᠭᠡ </title>
+	<meta name="keywords"		content="ᠮᠥᠩᠭᠤᠯ ᠦᠰᠦᠭ" />
+	<meta name="description"	content="" />
+</head>
+<body>
+	<div layout:fragment="content">
+		<form id="myForm" th:action="@{/user/cyrillictomongol/convert}" method="post">
+		<table>
+	        <tr>
+	            <td th:each="item : ${convertTypeMap}">
+					<input type="radio" name="convertType" th:value="${item.key}" th:id="${item.key}" th:checked="${item.key == convertType}"/>
+					<label th:for="${item.key}" th:text="${item.value}" ></label>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td colspan="4">
+					<textarea id="cyrillic" name="cyrillic" style="width:400px;height:600px;font-size:20px;">a</textarea>
+	            </td>
+	        </tr>
+	        <tr>
+	            <td colspan="4">
+					<a href="#" onclick="$('#myForm').submit();">ᠬᠥᠷᠪᠡᠭᠦᠯᠦᠨ᠎ᠡ（转换）</a>
+					<!--
+					<input type="submit" value="ᠬᠥᠷᠪᠡᠭᠦᠯᠦᠨ᠎ᠡ（转换）" />
+					-->
+	            </td>
+	        </tr>
+		</table>
+		</form>
+
+	<script>
+	$(document).ready(function() {
+		$('#cyrillic').css("font-family", "'Tahoma'");
+		$('#cyrillic').css("writing-mode", "horizontal-tb");
+		$('#myForm input').on('change', function() {
+			var convertType = $('input[name=convertType]:checked', '#myForm').val(); 
+			if( convertType === "2" ) {
+				$('#cyrillic').css("font-family", "'Mongolian Test'");
+				$('#cyrillic').css("writing-mode", "vertical-lr");
+			} else if( convertType === "1" ) {
+				$('#cyrillic').css("font-family", "'Tahoma'");
+				$('#cyrillic').css("writing-mode", "horizontal-tb");
+			} else if( convertType === "3" ) {
+				$('#cyrillic').css("font-family", "'Menksoft_web Font'");
+				$('#cyrillic').css("writing-mode", "vertical-lr");
+				$('#cyrillic').css("text-orientation", "sideways-right");
+			} else if( convertType === "4" ) {
+				$('#cyrillic').css("font-family", "'symn2008'");
+				$('#cyrillic').css("writing-mode", "vertical-lr");
+				$('#cyrillic').css("text-orientation", "sideways-right");
+			}
+		});
+	});
+
+	</script>
+
+	</div>
+</body>
+</html>
